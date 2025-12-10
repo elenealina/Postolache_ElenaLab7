@@ -25,14 +25,14 @@
                 Style="{StaticResource SubHeadline}"
                 HorizontalTextAlignment="Center" />
 
-            <!-- BUTONUL Pastrat -->
+            <!-- BUTONUL Pastrat 
             <Button
                 x:Name="CounterBtn"
                 Text="Click me"
                 SemanticProperties.Hint="Counts the number of times you click"
                 Clicked="OnCounterClicked"
                 HorizontalOptions="Center"
-                WidthRequest="200" />
+                WidthRequest="200" />  -->
 
         </VerticalStackLayout>
     </ScrollView>
