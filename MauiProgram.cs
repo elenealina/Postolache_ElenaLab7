@@ -1,25 +1,17 @@
-﻿using Microsoft.Extensions.Logging;
+﻿using Plugin.LocalNotification;
 
-namespace Postolache_ElenaLab7
+namespace Postolache_ElenaLab7;
+
+public static class MauiProgram
 {
-    public static class MauiProgram
+    public static MauiApp CreateMauiApp()
     {
-        public static MauiApp CreateMauiApp()
-        {
-            var builder = MauiApp.CreateBuilder();
-            builder
-                .UseMauiApp<App>()
-                .ConfigureFonts(fonts =>
-                {
-                    fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
-                    fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
-                });
+        var builder = MauiApp.CreateBuilder();
+        builder
+            .UseMauiApp<App>();
 
-#if DEBUG
-    		//builder.Logging.AddDebug();
-#endif
+        builder.UseLocalNotification();
 
-            return builder.Build();
-        }
+        return builder.Build();
     }
 }

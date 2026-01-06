@@ -1,5 +1,5 @@
-using Postolache_ElenaLab7.Models;
 using System;
+using Postolache_ElenaLab7.Models;
 
 namespace Postolache_ElenaLab7
 {
@@ -10,10 +10,27 @@ namespace Postolache_ElenaLab7
             InitializeComponent();
         }
 
+        protected override async void OnAppearing()
+        {
+            base.OnAppearing();
+
+            var items = await App.Database.GetShopsAsync();
+            ShopPicker.ItemsSource = (System.Collections.IList)items;
+            ShopPicker.ItemDisplayBinding = new Binding("ShopDetails");
+
+            var shopl = (ShopList)BindingContext;
+            listView.ItemsSource = await App.Database.GetListProductsAsync(shopl.ID);
+        }
+
         async void OnSaveButtonClicked(object sender, EventArgs e)
         {
             var slist = (ShopList)BindingContext;
             slist.Date = DateTime.UtcNow;
+
+            var selectedShop = ShopPicker.SelectedItem as Shop;
+            if (selectedShop != null)
+                slist.ShopID = selectedShop.ID;
+
             await App.Database.SaveShopListAsync(slist);
             await Navigation.PopAsync();
         }
@@ -25,7 +42,6 @@ namespace Postolache_ElenaLab7
             await Navigation.PopAsync();
         }
 
-        // pasul 12
         async void OnChooseButtonClicked(object sender, EventArgs e)
         {
             await Navigation.PushAsync(new ProductPage((ShopList)this.BindingContext)
@@ -33,26 +49,18 @@ namespace Postolache_ElenaLab7
                 BindingContext = new Product()
             });
         }
-        async void OnDeleteItemClicked(object sender, EventArgs e)
+
+        // METODA CERUTA DE SARCINA
+        async void OnDeleteItemButtonClicked(object sender, EventArgs e)
         {
-            var product = listView.SelectedItem as Product;
-            if (product == null)
-                return;
+            var slist = (ShopList)BindingContext;
+            var product = (Product)listView.SelectedItem;
 
-            var shopl = (ShopList)BindingContext;
-
-            await App.Database.DeleteListProductByIds(shopl.ID, product.ID);
-
-            listView.ItemsSource = await App.Database.GetListProductsAsync(shopl.ID);
-        }
-
-
-        // pasul 15
-        protected override async void OnAppearing()
-        {
-            base.OnAppearing();
-            var shopl = (ShopList)BindingContext;
-            listView.ItemsSource = await App.Database.GetListProductsAsync(shopl.ID);
+            if (product != null)
+            {
+                await App.Database.DeleteListProductByIds(slist.ID, product.ID);
+                listView.ItemsSource = await App.Database.GetListProductsAsync(slist.ID);
+            }
         }
     }
 }

@@ -17,9 +17,9 @@ namespace Postolache_ElenaLab7.Data
             _database.CreateTableAsync<ShopList>().Wait();
             _database.CreateTableAsync<Product>().Wait();
             _database.CreateTableAsync<ListProduct>().Wait();
+            _database.CreateTableAsync<Shop>().Wait();
         }
 
-        // ================= SHOP LIST =================
         public Task<List<ShopList>> GetShopListsAsync()
         {
             return _database.Table<ShopList>().ToListAsync();
@@ -45,7 +45,6 @@ namespace Postolache_ElenaLab7.Data
             return _database.DeleteAsync(slist);
         }
 
-        // ================= PRODUCT =================
         public Task<int> SaveProductAsync(Product product)
         {
             if (product.ID != 0)
@@ -64,7 +63,6 @@ namespace Postolache_ElenaLab7.Data
             return _database.Table<Product>().ToListAsync();
         }
 
-        // =========== LIST PRODUCT RELATION ===========
         public Task<int> SaveListProductAsync(ListProduct listp)
         {
             if (listp.ID != 0)
@@ -87,13 +85,29 @@ namespace Postolache_ElenaLab7.Data
                 shoplistid);
         }
 
-        // *********** DELETE ITEM – CERINTA LAB ***********
         public Task<int> DeleteListProductByIds(int shoplistId, int productId)
         {
             return _database.ExecuteAsync(
                 "DELETE FROM ListProduct WHERE ShopListID = ? AND ProductID = ?",
                 shoplistId, productId);
         }
+
+        public Task<List<Shop>> GetShopsAsync()
+        {
+            return _database.Table<Shop>().ToListAsync();
+        }
+
+        public Task<int> SaveShopAsync(Shop shop)
+        {
+            if (shop.ID != 0)
+                return _database.UpdateAsync(shop);
+            else
+                return _database.InsertAsync(shop);
+        }
+
+        public Task<int> DeleteShopAsync(Shop shop)
+        {
+            return _database.DeleteAsync(shop);
+        }
     }
 }
-

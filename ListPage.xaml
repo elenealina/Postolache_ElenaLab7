@@ -5,49 +5,50 @@
              x:Class="Postolache_ElenaLab7.ListPage"
              Title="ListPage">
 
-    <StackLayout Margin="20">
+    <ContentPage.Content>
+        <StackLayout Margin="20">
 
-        <Editor Placeholder="Enter the description of the shopping list"
-                Text="{Binding Description}"
-                HeightRequest="50">
-            <Editor.Behaviors>
-                <local:ValidationBehaviour />
-            </Editor.Behaviors>
-        </Editor>
+            <Editor Placeholder="Enter the description of the shopping list"
+                    Text="{Binding Description}"
+                    HeightRequest="50">
+                <Editor.Behaviors>
+                    <local:ValidationBehaviour />
+                </Editor.Behaviors>
+            </Editor>
 
-        <Grid>
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="*" />
-            </Grid.ColumnDefinitions>
+            <Picker x:Name="ShopPicker"
+                    Title="Enter Shop Name" />
 
-            <Button Text="Save"
-                    Clicked="OnSaveButtonClicked" />
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
 
-            <Button Grid.Column="1"
-                    Text="Delete"
-                    Clicked="OnDeleteButtonClicked"/>
-        </Grid>
+                <Button Text="Save"
+                        Clicked="OnSaveButtonClicked" />
 
-        <ListView x:Name="listView"
-                  Margin="20">
-            <ListView.ItemTemplate>
-                <DataTemplate>
-                    <TextCell Detail="{Binding Description}" />
-                </DataTemplate>
-            </ListView.ItemTemplate>
-        </ListView>
+                <Button Grid.Column="1"
+                        Text="Delete"
+                        Clicked="OnDeleteButtonClicked" />
+            </Grid>
 
-        <Button Text="Add/Choose Item to buy"
-                MaximumWidthRequest="300"
-                Clicked="OnChooseButtonClicked"/>
+            <ListView x:Name="listView"
+                      Margin="20">
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <TextCell Detail="{Binding Description}" />
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
 
-        
-        <Button Text="Delete Item"
-                MaximumWidthRequest="300"
-                Clicked="OnDeleteItemClicked"/>
-       
+            <Button Text="Add/Choose Item to buy"
+                    MaximumWidthRequest="300"
+                    Clicked="OnChooseButtonClicked" />
+            <Button Text="Delete Item"
+                    MaximumWidthRequest="300"
+                    Clicked="OnDeleteItemButtonClicked" />
 
-    </StackLayout>
-
+        </StackLayout>
+    </ContentPage.Content>
 </ContentPage>
